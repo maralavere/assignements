@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://bfgojcmfh2wtv"]
+
+[ext_resource type="Texture2D" uid="uid://cgwaokbpexyk4" path="res://assets/characters/tabby_idle.png" id="1_dcor7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_13xcu"]
+atlas = ExtResource("1_dcor7")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_42q12"]
+atlas = ExtResource("1_dcor7")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2adsm"]
+atlas = ExtResource("1_dcor7")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wmdyi"]
+atlas = ExtResource("1_dcor7")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3m3rr"]
+atlas = ExtResource("1_dcor7")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f4bsd"]
+atlas = ExtResource("1_dcor7")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ygtt2"]
+atlas = ExtResource("1_dcor7")
+region = Rect2(288, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gjo4e"]
+atlas = ExtResource("1_dcor7")
+region = Rect2(336, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bja18"]
+atlas = ExtResource("1_dcor7")
+region = Rect2(384, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ejmbl"]
+atlas = ExtResource("1_dcor7")
+region = Rect2(432, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1hoou"]
+atlas = ExtResource("1_dcor7")
+region = Rect2(480, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_26ca6"]
+atlas = ExtResource("1_dcor7")
+region = Rect2(528, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4plt3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_13xcu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_42q12")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2adsm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wmdyi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3m3rr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f4bsd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ygtt2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gjo4e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bja18")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ejmbl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1hoou")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_26ca6")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="small_kitty" type="CharacterBody2D" unique_id=263918427]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=362720293]
+position = Vector2(-4, -24)
+sprite_frames = SubResource("SpriteFrames_4plt3")
+autoplay = "default"
+frame_progress = 0.48980895
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1101327688]
+position = Vector2(-32.5, -64)
+polygon = PackedVector2Array(23.5, 64, 40.5, 64, 47.5, 49, 46.5, 39, 37.5, 39, 34.5, 46, 25.5, 46, 21.5, 41, 25.5, 33, 13.5, 33, 17.5, 45)

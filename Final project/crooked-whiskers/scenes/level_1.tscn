@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://cvcp5tyokvwbi" path="res://assets/tilesets/32x32/tiles/tiles_back_panel.png" id="6_go7sj"]
 [ext_resource type="Texture2D" uid="uid://b6olrhug7o7vw" path="res://assets/tilesets/32x32/tiles/tiles_back_tile.png" id="7_7gny6"]
 [ext_resource type="PackedScene" uid="uid://c381v2bqtu8ua" path="res://scenes/big_kitty.tscn" id="9_e3sih"]
+[ext_resource type="PackedScene" uid="uid://bfgojcmfh2wtv" path="res://scenes/small_kitty.tscn" id="10_2y5yt"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2aecg"]
 texture = ExtResource("1_pa8r4")
@@ -509,7 +510,10 @@ tile_map_data = PackedByteArray("AAAAABMADAANAAIAAAAfABMADAAPAAIAAAAeABMADAAOAAI
 tile_set = SubResource("TileSet_4plt3")
 
 [node name="Crate" parent="." unique_id=1293862085 instance=ExtResource("1_15mv3")]
-position = Vector2(195, 591)
+position = Vector2(203, 608)
 
 [node name="Big Kitty" parent="." unique_id=403027161 instance=ExtResource("9_e3sih")]
-position = Vector2(70, 560)
+position = Vector2(102, 608)
+
+[node name="small_kitty" parent="." unique_id=263918427 instance=ExtResource("10_2y5yt")]
+position = Vector2(715, 588)
