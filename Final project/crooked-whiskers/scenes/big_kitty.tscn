@@ -55,63 +55,7 @@ region = Rect2(528, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e6fap"]
 atlas = ExtResource("3_jookg")
-region = Rect2(0, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_umqn0"]
-atlas = ExtResource("3_jookg")
-region = Rect2(48, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_tvckh"]
-atlas = ExtResource("3_jookg")
-region = Rect2(96, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5vjrl"]
-atlas = ExtResource("3_jookg")
-region = Rect2(144, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_s7gfn"]
-atlas = ExtResource("3_jookg")
-region = Rect2(192, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6tt4s"]
-atlas = ExtResource("3_jookg")
-region = Rect2(240, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_j1j40"]
-atlas = ExtResource("3_jookg")
 region = Rect2(288, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6m0ml"]
-atlas = ExtResource("3_jookg")
-region = Rect2(336, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jilxc"]
-atlas = ExtResource("3_jookg")
-region = Rect2(384, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_x2tl1"]
-atlas = ExtResource("3_jookg")
-region = Rect2(432, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_cky7y"]
-atlas = ExtResource("3_jookg")
-region = Rect2(480, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_3ihom"]
-atlas = ExtResource("3_jookg")
-region = Rect2(528, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2xay3"]
-atlas = ExtResource("3_jookg")
-region = Rect2(576, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_npdic"]
-atlas = ExtResource("3_jookg")
-region = Rect2(624, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_b0qwf"]
-atlas = ExtResource("3_jookg")
-region = Rect2(672, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_t5kl8"]
 atlas = ExtResource("3_c48nw")
@@ -183,52 +127,10 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_e6fap")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_umqn0")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_tvckh")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5vjrl")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_s7gfn")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6tt4s")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_j1j40")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6m0ml")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_jilxc")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_x2tl1")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_cky7y")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_3ihom")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2xay3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_npdic")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_b0qwf")
 }],
 "loop": 1,
 "name": &"jump",
-"speed": 20.0
+"speed": 1.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -255,6 +157,7 @@ animations = [{
 }]
 
 [node name="Big Kitty" type="CharacterBody2D" unique_id=403027161]
+collision_layer = 2
 script = ExtResource("1_fxr2m")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1713826519]
@@ -263,7 +166,6 @@ scale = Vector2(1.3333334, 1.3333334)
 sprite_frames = SubResource("SpriteFrames_4plt3")
 animation = &"jump"
 autoplay = "idle"
-frame_progress = 0.6679885
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1106084496]
 position = Vector2(-32.5, -64)

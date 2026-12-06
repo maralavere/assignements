@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://stvt037lfy5l"]
+
+[ext_resource type="Script" uid="uid://ddmbbucolyvx2" path="res://scripts/key.gd" id="1_fttkb"]
+[ext_resource type="Texture2D" uid="uid://c1oytafpl0mpq" path="res://assets/tilesets/32x32/props/pickups/02.png" id="1_yk2u2"]
+[ext_resource type="AudioStream" uid="uid://tyv5lfsuxo01" path="res://assets/audio/meow.mp3" id="3_wy8tx"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4plt3"]
+radius = 3.604609
+height = 16.05674
+
+[node name="Key" type="Area2D" unique_id=490214391]
+script = ExtResource("1_fttkb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=804516231]
+texture = ExtResource("1_yk2u2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1128485803]
+rotation = 0.61086524
+shape = SubResource("CapsuleShape2D_4plt3")
+
+[node name="meow_small" type="AudioStreamPlayer2D" parent="." unique_id=1030820604]
+stream = ExtResource("3_wy8tx")
+pitch_scale = 1.2
+
+[node name="meow_big" type="AudioStreamPlayer2D" parent="." unique_id=1871392923]
+stream = ExtResource("3_wy8tx")
+pitch_scale = 0.75
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

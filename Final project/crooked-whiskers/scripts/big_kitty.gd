@@ -1,10 +1,11 @@
 extends CharacterBody2D
 
-const SPEED = 100.0
-const JUMP_VELOCITY = -300.0
+const SPEED = 120.0
+const JUMP_VELOCITY = -200.0
 const PUSH_FORCE = 1100
 
 @onready var big_kitty_sprite: AnimatedSprite2D = $AnimatedSprite2D
+
 
 #gravity and jumping
 func _physics_process(delta: float) -> void:
@@ -12,6 +13,7 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 	if Input.is_action_just_pressed("big_kitty_jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
+
 
 #get the direction input -1, 0, 1
 	var direction := Input.get_axis("big_kitty_left", "big_kitty_right")

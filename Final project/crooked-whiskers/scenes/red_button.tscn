@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://bk8tdtkdwf0k3"]
+
+[ext_resource type="Script" uid="uid://cu815qym8wgv3" path="res://scripts/red_button.gd" id="1_u1f4r"]
+[ext_resource type="AudioStream" uid="uid://bg53qlyrat8a1" path="res://assets/audio/button.mp3" id="2_tf2in"]
+[ext_resource type="Texture2D" uid="uid://ducuxxple6qu" path="res://assets/tilesets/32x32/sheets/platforms_buttons.png" id="2_vx3i0"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_tf2in"]
+load_path = "res://.godot/imported/platforms_buttons.png-0f0ccaa41b19cdc760aa8d5c554fe935.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ax7r0"]
+atlas = SubResource("CompressedTexture2D_tf2in")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fgm4h"]
+atlas = ExtResource("2_vx3i0")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3bnvk"]
+atlas = ExtResource("2_vx3i0")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y23rb"]
+atlas = ExtResource("2_vx3i0")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v6n8g"]
+atlas = ExtResource("2_vx3i0")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4plt3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ax7r0")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fgm4h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3bnvk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y23rb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v6n8g")
+}],
+"loop": 0,
+"name": &"pressed",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4plt3"]
+size = Vector2(6, 1.5)
+
+[node name="red_button" type="StaticBody2D" unique_id=1796518297]
+collision_layer = 7
+collision_mask = 7
+script = ExtResource("1_u1f4r")
+
+[node name="button" type="AudioStreamPlayer2D" parent="." unique_id=1687741599]
+stream = ExtResource("2_tf2in")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=123960368]
+sprite_frames = SubResource("SpriteFrames_4plt3")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=425676820]
+position = Vector2(0, 12)
+polygon = PackedVector2Array(-11, 4, -8, 0, -3, -3, 3, -3, 8, 0, 11, 4)
+
+[node name="detection" type="Area2D" parent="." unique_id=62797179]
+collision_layer = 7
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detection" unique_id=726170237]
+position = Vector2(0, 5.75)
+shape = SubResource("RectangleShape2D_4plt3")
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="body_entered" from="detection" to="." method="_on_detection_body_entered"]
+[connection signal="body_exited" from="detection" to="." method="_on_detection_body_exited"]

@@ -1,12 +1,15 @@
 [gd_scene format=3 uid="uid://scqj8yh84df"]
 
 [ext_resource type="Texture2D" uid="uid://doq7px8y2cfcr" path="res://assets/tilesets/32x32/props/crate.png" id="1_b66cd"]
+[ext_resource type="Script" uid="uid://bgxnox3ennbqu" path="res://scripts/crate.gd" id="1_kn6iu"]
+[ext_resource type="AudioStream" uid="uid://c3alwesg1vcpw" path="res://assets/audio/crate.mp3" id="3_74u5o"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4plt3"]
 size = Vector2(32, 32)
 
 [node name="Crate" type="RigidBody2D" unique_id=1293862085]
 lock_rotation = true
+script = ExtResource("1_kn6iu")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=706833466]
 position = Vector2(-2.3841858e-07, -16)
@@ -16,3 +19,6 @@ texture = ExtResource("1_b66cd")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=689835067]
 position = Vector2(0, -16)
 shape = SubResource("RectangleShape2D_4plt3")
+
+[node name="pushing" type="AudioStreamPlayer2D" parent="." unique_id=1130015083]
+stream = ExtResource("3_74u5o")

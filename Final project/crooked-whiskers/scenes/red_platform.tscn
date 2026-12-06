@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://4jnm33jh0pfv"]
+
+[ext_resource type="Script" uid="uid://bysjgmbbm1ti" path="res://scripts/red_platform.gd" id="1_d8brq"]
+[ext_resource type="Texture2D" uid="uid://ducuxxple6qu" path="res://assets/tilesets/32x32/sheets/platforms_buttons.png" id="2_23e1t"]
+[ext_resource type="AudioStream" uid="uid://bl6mf6hlpjykj" path="res://assets/audio/platform.mp3" id="2_a6nk4"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_a6nk4"]
+texture = ExtResource("2_23e1t")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_4plt3"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_a6nk4")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f6duw"]
+size = Vector2(96, 12)
+
+[node name="red_platform" type="AnimatableBody2D" unique_id=754327460]
+script = ExtResource("1_d8brq")
+
+[node name="moving" type="AudioStreamPlayer2D" parent="." unique_id=685493260]
+stream = ExtResource("2_a6nk4")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=886413389]
+tile_map_data = PackedByteArray(0, 0, 0, 0, 255, 255, 0, 0, 3, 0, 0, 0, 0, 0, 1, 0, 255, 255, 0, 0, 4, 0, 0, 0, 0, 0, 2, 0, 255, 255, 0, 0, 5, 0, 0, 0, 0, 0)
+tile_set = SubResource("TileSet_4plt3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=251601961]
+position = Vector2(48, -6)
+shape = SubResource("RectangleShape2D_f6duw")

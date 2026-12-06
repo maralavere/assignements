@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://bfgojcmfh2wtv"]
 
+[ext_resource type="Script" uid="uid://baa240b7y3v8n" path="res://scripts/small_kitty.gd" id="1_13xcu"]
 [ext_resource type="Texture2D" uid="uid://cgwaokbpexyk4" path="res://assets/characters/tabby_idle.png" id="1_dcor7"]
+[ext_resource type="Texture2D" uid="uid://cqmcydpaeeqxe" path="res://assets/characters/tabby_jump.png" id="3_42q12"]
+[ext_resource type="Texture2D" uid="uid://bonon57iwwyoe" path="res://assets/characters/tabby_run.png" id="4_2adsm"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_13xcu"]
 atlas = ExtResource("1_dcor7")
@@ -50,6 +53,34 @@ region = Rect2(480, 0, 48, 48)
 atlas = ExtResource("1_dcor7")
 region = Rect2(528, 0, 48, 48)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_a8x53"]
+atlas = ExtResource("3_42q12")
+region = Rect2(336, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pbwsy"]
+atlas = ExtResource("4_2adsm")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_02e7x"]
+atlas = ExtResource("4_2adsm")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3m0de"]
+atlas = ExtResource("4_2adsm")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kgnib"]
+atlas = ExtResource("4_2adsm")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4r0kq"]
+atlas = ExtResource("4_2adsm")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v4m7n"]
+atlas = ExtResource("4_2adsm")
+region = Rect2(240, 0, 48, 48)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_4plt3"]
 animations = [{
 "frames": [{
@@ -90,17 +121,51 @@ animations = [{
 "texture": SubResource("AtlasTexture_26ca6")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"idle",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a8x53")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbwsy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_02e7x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3m0de")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kgnib")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4r0kq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v4m7n")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 16.0
 }]
 
-[node name="small_kitty" type="CharacterBody2D" unique_id=263918427]
+[node name="Small Kitty" type="CharacterBody2D" unique_id=263918427]
+collision_layer = 4
+script = ExtResource("1_13xcu")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=362720293]
 position = Vector2(-4, -24)
 sprite_frames = SubResource("SpriteFrames_4plt3")
-autoplay = "default"
-frame_progress = 0.48980895
+animation = &"run"
+autoplay = "idle"
+frame_progress = 0.59002733
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1101327688]
 position = Vector2(-32.5, -64)

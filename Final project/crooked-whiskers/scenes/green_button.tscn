@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://bjl3wmctatlns"]
+
+[ext_resource type="Script" uid="uid://dicfjdbgwn4i3" path="res://scripts/green_button.gd" id="1_5dm5v"]
+[ext_resource type="AudioStream" uid="uid://bg53qlyrat8a1" path="res://assets/audio/button.mp3" id="2_8fewj"]
+[ext_resource type="Texture2D" uid="uid://ducuxxple6qu" path="res://assets/tilesets/32x32/sheets/platforms_buttons.png" id="2_l4o50"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5dm5v"]
+atlas = ExtResource("2_l4o50")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l4o50"]
+atlas = ExtResource("2_l4o50")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8fewj"]
+atlas = ExtResource("2_l4o50")
+region = Rect2(32, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mhw2f"]
+atlas = ExtResource("2_l4o50")
+region = Rect2(64, 96, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f6duw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5dm5v")
+}],
+"loop": 0,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l4o50")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8fewj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mhw2f")
+}],
+"loop": 0,
+"name": &"pressed",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4plt3"]
+size = Vector2(6, 1.5)
+
+[node name="green_button" type="StaticBody2D" unique_id=1796518297]
+collision_layer = 7
+collision_mask = 7
+script = ExtResource("1_5dm5v")
+
+[node name="button" type="AudioStreamPlayer2D" parent="." unique_id=752622022]
+stream = ExtResource("2_8fewj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=675599212]
+sprite_frames = SubResource("SpriteFrames_f6duw")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=425676820]
+position = Vector2(0, 12)
+polygon = PackedVector2Array(-8, 4, -6, 0, -4, -2, 4, -2, 6, 0, 8, 4)
+
+[node name="detection" type="Area2D" parent="." unique_id=62797179]
+collision_layer = 7
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detection" unique_id=759179982]
+position = Vector2(0, 7.75)
+shape = SubResource("RectangleShape2D_4plt3")
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="body_entered" from="detection" to="." method="_on_detection_body_entered"]
+[connection signal="body_exited" from="detection" to="." method="_on_detection_body_exited"]
